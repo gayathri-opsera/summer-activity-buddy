@@ -17,16 +17,8 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'"
     />
-    <!-- SPA redirect from 404.html -->
-    <script>
-      ;(function () {
-        var redirect = sessionStorage.getItem('spa_redirect')
-        if (redirect) {
-          sessionStorage.removeItem('spa_redirect')
-          window.history.replaceState(null, '', redirect)
-        }
-      })()
-    </script>
+    <!-- SPA redirect from 404.html (external to comply with CSP script-src 'self') -->
+    <script src="/spa-redirect.js"></script>
     <title>Summer Activity Buddy</title>
   </head>
   <body>

@@ -58,6 +58,20 @@ jobs:
           echo "| SHA-256 | \`$SHA256\` |" >> "$GITHUB_STEP_SUMMARY"
           echo "| Commit | \`$GITHUB_SHA\` |" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify no sensitive files in build output
+        run: |
+          echo "Checking dist/ for sensitive files..."
+          FOUND=0
+          for pattern in "*.env" "*.key" "*.pem" "*.p12" "*.map" ".DS_Store"; do
+            if find dist/ -name "$pattern" | grep -q .; then
+              echo "ERROR: Sensitive file pattern '$pattern' found in dist/"
+              find dist/ -name "$pattern"
+              FOUND=1
+            fi
+          done
+          if [ "$FOUND" -eq 1 ]; then exit 1; fi
+          echo "No sensitive files found in dist/"
+
       - name: Upload build artifact
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd6d3de0e5cdcd09d68 # v4.4.3
         with:
