@@ -31,10 +31,26 @@
   box-sizing: border-box;
 }
 
-.footer {
-  background: #f5f5f4;
-  text-align: center;
-  padding: 0.75rem;
-  font-size: 0.875rem;
-  color: #78716c;
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.skeletonBlock {
+  height: 80px;
+  border-radius: var(--radius-md, 0.75rem);
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock { animation: none; background: #f0f0f0; }
 }
