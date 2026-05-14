@@ -1,0 +1,85 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  padding: 1rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.title { font-size: var(--font-size-heading); margin: 0 0 0.5rem; }
+.subtitle { color: var(--color-text-secondary); margin: 0 0 1rem; }
+
+.question {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  margin: 0.5rem 0 1.5rem;
+  color: var(--color-primary-dark);
+}
+
+.input {
+  width: 100%;
+  font-size: var(--font-size-heading);
+  text-align: center;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  box-sizing: border-box;
+  min-height: var(--touch-target);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.error {
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+  margin: 0 0 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.cancelBtn, .submitBtn {
+  flex: 1;
+  min-height: var(--touch-target);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-child);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  border: none;
+}
+
+.cancelBtn {
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  border: 2px solid var(--color-border);
+}
+
+.submitBtn {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.submitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
