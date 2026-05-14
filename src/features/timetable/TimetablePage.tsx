@@ -2,6 +2,8 @@
 import { useEffect, useRef, Suspense, lazy } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useStore, useScheduleForDay } from '../../data-layer/store'
+import { useShallow } from 'zustand/react/shallow'
+import type { Activity, ScheduleItem } from '../../data-layer/db'
 import { evaluateBadges } from '../gamification/badgeEvaluator'
 import { EmptyState } from '../../design-system/EmptyState'
 import { LoadingSkeleton } from '../../design-system/LoadingSkeleton'
@@ -16,30 +18,79 @@ function formatTime(minutesSinceMidnight: number): string {
   return `${h % 12 || 12}:${m.toString().padStart(2, '0')} ${ampm}`
 }
 
-export function TimetablePage() {
-  const { ui, activities, updateScheduleItem, isLoading } = useStore(s => ({
-    ui: s.ui,
-    activities: s.activities,
-    updateScheduleItem: s.updateScheduleItem,
-    isLoading: s.ui.isLoading,
-  }))
-  const selectedDay = ui.selectedDay
-  const scheduleItems = useScheduleForDay(selectedDay)
+interface SlotListProps {
+  scheduleItems: ScheduleItem[]
+  activities: Activity[]
+  onMarkComplete: (id: string, activityId: string, completedAt?: number) => void
+}
+
+function SlotList({ scheduleItems, activities, onMarkComplete }: SlotListProps) {
   const parentRef = useRef<HTMLDivElement>(null)
 
   const rowVirtualizer = useVirtualizer({
     count: scheduleItems.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 80,
+    estimateSize: () => 88,
     overscan: 3,
   })
 
-  // Prefetch ±2 adjacent days during idle
+  return (
+    <div ref={parentRef} className={styles.scrollArea}>
+      <div style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}>
+        {rowVirtualizer.getVirtualItems().map(virtualRow => {
+          const item = scheduleItems[virtualRow.index]
+          const activity = activities.find(a => a.id === item.activityId)
+          const done = !!item.completedAt
+          return (
+            <div
+              key={item.id}
+              className={[styles.slot, done ? styles.done : ''].join(' ')}
+              style={{
+                position: 'absolute',
+                top: virtualRow.start,
+                height: virtualRow.size,
+                width: '100%',
+              }}
+            >
+              <span className={styles.time}>{formatTime(item.slotStart)}</span>
+              <span className={styles.slotIcon}>{activity?.iconRef ?? '📌'}</span>
+              <div className={styles.slotInfo}>
+                <div className={styles.slotTitle}>{activity?.title ?? 'Activity'}</div>
+                <div className={styles.slotDuration}>{item.slotDuration} min</div>
+              </div>
+              <button
+                className={[styles.checkBtn, done ? styles.checked : ''].join(' ')}
+                onClick={() => onMarkComplete(item.id, item.activityId, item.completedAt)}
+                aria-label={done ? 'Completed' : 'Mark complete'}
+                aria-pressed={done}
+              >
+                {done ? '✅' : '⬜'}
+              </button>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export function TimetablePage() {
+  const { ui, activities, updateScheduleItem, isLoading } = useStore(
+    useShallow(s => ({
+      ui: s.ui,
+      activities: s.activities,
+      updateScheduleItem: s.updateScheduleItem,
+      isLoading: s.ui.isLoading,
+    }))
+  )
+  const selectedDay = ui.selectedDay
+  const scheduleItems = useScheduleForDay(selectedDay)
+
+  // Prefetch adjacent days during idle time
   useEffect(() => {
+    if (!('requestIdleCallback' in window)) return
     const handle = requestIdleCallback(() => {
-      // Prefetch is handled by the store hydration — just trigger a reload signal
-      // Adjacent days already hydrated in Dexie — store slice available on navigation
-      void selectedDay
+      void selectedDay // adjacent days already in Dexie via hydration
     })
     return () => cancelIdleCallback(handle)
   }, [selectedDay])
@@ -51,10 +102,12 @@ export function TimetablePage() {
   }
 
   const markComplete = async (id: string, activityId: string, currentCompletedAt?: number) => {
-    if (currentCompletedAt) return // Already done
-    const now = Date.now()
-    await updateScheduleItem(id, { completedAt: now })
-    await evaluateBadges(activityId)
+    if (currentCompletedAt) return
+    await updateScheduleItem(id, { completedAt: Date.now() })
+    const earned = await evaluateBadges(activityId)
+    if (earned.length > 0) {
+      useStore.getState().addToast(`🏆 Badge unlocked: ${earned.join(', ')}!`, 'success')
+    }
   }
 
   if (isLoading) return <LoadingSkeleton lines={5} />
@@ -81,45 +134,14 @@ export function TimetablePage() {
         <EmptyState
           emoji="📅"
           title="No activities yet!"
-          description="No activities scheduled yet. Ask a parent to add some!"
+          description="Ask a parent to add activities from the library, or apply a template."
         />
       ) : (
-        <div ref={parentRef} className={styles.scrollArea}>
-          <div style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}>
-            {rowVirtualizer.getVirtualItems().map(virtualRow => {
-              const item = scheduleItems[virtualRow.index]
-              const activity = activities.find(a => a.id === item.activityId)
-              const done = !!item.completedAt
-              return (
-                <div
-                  key={item.id}
-                  className={[styles.slot, done ? styles.done : ''].join(' ')}
-                  style={{
-                    position: 'absolute',
-                    top: virtualRow.start,
-                    height: virtualRow.size,
-                    width: '100%',
-                  }}
-                >
-                  <span className={styles.time}>{formatTime(item.slotStart)}</span>
-                  <span className={styles.slotIcon}>{activity?.iconRef ?? '📌'}</span>
-                  <div className={styles.slotInfo}>
-                    <div className={styles.slotTitle}>{activity?.title ?? 'Activity'}</div>
-                    <div className={styles.slotDuration}>{item.slotDuration} min</div>
-                  </div>
-                  <button
-                    className={[styles.checkBtn, done ? styles.checked : ''].join(' ')}
-                    onClick={() => markComplete(item.id, item.activityId, item.completedAt)}
-                    aria-label={done ? 'Completed' : 'Mark complete'}
-                    aria-pressed={done}
-                  >
-                    {done ? '✅' : '⬜'}
-                  </button>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+        <SlotList
+          scheduleItems={scheduleItems}
+          activities={activities}
+          onMarkComplete={(id, actId, completedAt) => void markComplete(id, actId, completedAt)}
+        />
       )}
 
       <div className={styles.weekViewWrapper}>

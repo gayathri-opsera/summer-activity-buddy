@@ -58,6 +58,9 @@ jobs:
           echo "| SHA-256 | \`$SHA256\` |" >> "$GITHUB_STEP_SUMMARY"
           echo "| Commit | \`$GITHUB_SHA\` |" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check bundle size budgets
+        run: npm run check-bundle-size
+
       - name: Verify no sensitive files in build output
         run: |
           echo "Checking dist/ for sensitive files..."

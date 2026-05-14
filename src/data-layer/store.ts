@@ -1,5 +1,6 @@
 // MIT License — Summer Activity Buddy
 import { create } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
 import { db } from './db'
 import type { Activity, ScheduleItem, BadgeProgress, WishlistItem } from './db'
 
@@ -146,12 +147,14 @@ export const useStore = create<AppStore>((set, get) => ({
 
 /** Typed selector hooks */
 export const useScheduleForDay = (dayKey: string) =>
-  useStore(s =>
-    s.scheduleItems.filter(si => si.dayKey === dayKey).sort((a, b) => a.order - b.order)
+  useStore(
+    useShallow(s =>
+      s.scheduleItems.filter(si => si.dayKey === dayKey).sort((a, b) => a.order - b.order)
+    )
   )
 
 export const useActivitiesByTheme = (theme: Activity['theme']) =>
-  useStore(s => s.activities.filter(a => a.theme === theme))
+  useStore(useShallow(s => s.activities.filter(a => a.theme === theme)))
 
 export const useMode = () => useStore(s => s.preferences.mode)
 export const useIsParentMode = () => useStore(s => s.preferences.mode === 'parent')

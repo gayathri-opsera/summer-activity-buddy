@@ -1,0 +1,6 @@
+.list { padding: 1rem; }
+.heading { font-size: var(--font-size-heading); margin: 0 0 1rem; }
+.item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 0.5rem; background: var(--color-surface); }
+.icon { font-size: 1.75rem; }
+.title { flex: 1; font-size: var(--font-size-parent); font-weight: var(--font-weight-bold); }
+.actions { display: flex; gap: 0.5rem; }

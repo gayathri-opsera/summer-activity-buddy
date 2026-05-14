@@ -34,6 +34,11 @@ export const router = createBrowserRouter([
         lazy: () =>
           import('../features/parent/ParentPage').then(m => ({ Component: m.ParentPage })),
       },
+      {
+        path: 'settings',
+        lazy: () =>
+          import('../features/settings/SettingsPage').then(m => ({ Component: m.SettingsPage })),
+      },
     ],
   },
 ])

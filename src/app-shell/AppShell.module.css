@@ -1,3 +1,18 @@
+.skipLink {
+  position: absolute;
+  top: -100%;
+  left: 0.5rem;
+  background: var(--color-primary, #f59e0b);
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 var(--radius-md, 0.75rem) var(--radius-md, 0.75rem);
+  font-weight: 700;
+  z-index: 9999;
+  text-decoration: none;
+  transition: top 0.1s;
+}
+.skipLink:focus { top: 0; }
+
 .shell {
   display: flex;
   flex-direction: column;

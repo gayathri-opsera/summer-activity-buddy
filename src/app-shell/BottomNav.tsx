@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { path: '/timetable', label: 'Schedule', icon: '📅' },
   { path: '/library', label: 'Activities', icon: '📚' },
   { path: '/gamification', label: 'Badges', icon: '⭐' },
-  { path: '/parent', label: 'Settings', icon: '⚙️' },
+  { path: '/settings', label: 'Settings', icon: '⚙️' },
 ]
 
 export function BottomNav() {

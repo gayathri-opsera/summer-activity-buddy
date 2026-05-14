@@ -1,0 +1,82 @@
+.page {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.heading {
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+.exitBtn {
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.375rem 0.875rem;
+  font-size: var(--font-size-label);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  min-height: var(--touch-target);
+}
+.exitBtn:hover { background: var(--color-surface-hover); }
+.exitBtn:focus-visible { outline: 3px solid var(--color-primary); }
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.625rem 1rem;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.tab:focus-visible { outline: 3px solid var(--color-primary); }
+
+.tabActive {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.settingsCard {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hint {
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.link {
+  font-size: var(--font-size-parent);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }

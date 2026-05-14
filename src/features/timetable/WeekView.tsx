@@ -1,5 +1,6 @@
 // MIT License — Summer Activity Buddy
 import { useStore } from '../../data-layer/store'
+import { useShallow } from 'zustand/react/shallow'
 import styles from './WeekView.module.css'
 
 function getWeekDays(centerDay: string): string[] {
@@ -15,11 +16,13 @@ function getWeekDays(centerDay: string): string[] {
 }
 
 export function WeekView() {
-  const { scheduleItems, ui, setSelectedDay } = useStore(s => ({
-    scheduleItems: s.scheduleItems,
-    ui: s.ui,
-    setSelectedDay: s.setSelectedDay,
-  }))
+  const { scheduleItems, ui, setSelectedDay } = useStore(
+    useShallow(s => ({
+      scheduleItems: s.scheduleItems,
+      ui: s.ui,
+      setSelectedDay: s.setSelectedDay,
+    }))
+  )
   const today = new Date().toISOString().split('T')[0]
   const days = getWeekDays(ui.selectedDay)
 

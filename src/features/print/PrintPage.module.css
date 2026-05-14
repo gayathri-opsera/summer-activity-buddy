@@ -1,0 +1,30 @@
+.page { padding: 1rem; }
+.controls { margin-bottom: 1.5rem; }
+.fallback { color: var(--color-primary-dark); background: var(--color-primary-light); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 1rem; }
+
+/* Checklist */
+.checklist { margin-bottom: 2rem; }
+.checklistDate { font-size: var(--font-size-heading); margin: 0 0 1rem; }
+.checkItem { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--color-border); }
+.checkBox { font-size: 1.5rem; flex-shrink: 0; }
+.checkIcon { font-size: 1.5rem; }
+.checkInfo { flex: 1; }
+.checkTitle { font-size: var(--font-size-parent); font-weight: var(--font-weight-bold); display: block; }
+.checkTime { font-size: var(--font-size-label); color: var(--color-text-secondary); }
+
+/* Cards */
+.cardGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.actCard { border: 2px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem; }
+.actHeader { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.75rem; }
+.actIcon { font-size: 2rem; }
+.actTitle { font-size: var(--font-size-child); font-weight: var(--font-weight-bold); margin: 0; }
+.actMeta { font-size: var(--font-size-label); color: var(--color-text-secondary); }
+.materials { font-size: var(--font-size-label); color: var(--color-text-secondary); margin-bottom: 0.5rem; }
+.steps { padding-left: 1.5rem; margin: 0; font-size: var(--font-size-label); }
+.steps li { margin-bottom: 0.2rem; }
+
+@media print {
+  .controls, .fallback { display: none; }
+  .cardGrid { page-break-before: always; }
+  body { background: white; }
+}

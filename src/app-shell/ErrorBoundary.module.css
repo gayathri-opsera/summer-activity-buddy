@@ -14,6 +14,19 @@
 h2 { font-size: var(--font-size-heading); margin: 0; }
 p  { color: var(--color-text-secondary); margin: 0; }
 
+.devError {
+  background: #1e1e1e;
+  color: #f48771;
+  font-size: 0.7rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .retryBtn {
   background: var(--color-primary);
   color: var(--color-text-primary);

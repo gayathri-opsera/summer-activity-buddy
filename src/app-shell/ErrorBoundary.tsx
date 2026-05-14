@@ -22,11 +22,19 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.error) {
+      const isDev = import.meta.env.DEV
       return (
         <div className={styles.container} role="alert">
           <span className={styles.emoji}>😅</span>
           <h2>Oops! Something went wrong</h2>
-          <p>Don't worry — your activities are safe!</p>
+          <p>Don&apos;t worry — your activities are safe!</p>
+          {isDev && (
+            <pre className={styles.devError}>
+              {this.state.error.message}
+              {'\n'}
+              {this.state.error.stack}
+            </pre>
+          )}
           <button className={styles.retryBtn} onClick={() => this.setState({ error: null })}>
             Try Again
           </button>

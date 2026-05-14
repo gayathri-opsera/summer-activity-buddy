@@ -1,0 +1,25 @@
+.list { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; }
+
+.item {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 0.75rem;
+  touch-action: none;
+}
+
+.dragHandle {
+  background: transparent; border: none;
+  font-size: 1.25rem; cursor: grab; color: var(--color-text-disabled);
+  min-width: var(--touch-target); min-height: var(--touch-target);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.dragHandle:active { cursor: grabbing; }
+.dragHandle:focus-visible { outline: 3px solid var(--color-primary); }
+
+.icon { font-size: 1.5rem; }
+.title { flex: 1; font-size: var(--font-size-parent); font-weight: var(--font-weight-medium); }
+.empty { color: var(--color-text-secondary); text-align: center; padding: 2rem; }

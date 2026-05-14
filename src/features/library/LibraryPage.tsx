@@ -1,6 +1,8 @@
 // MIT License — Summer Activity Buddy
 import { useState, useMemo, useCallback } from 'react'
 import { useStore } from '../../data-layer/store'
+import { useShallow } from 'zustand/react/shallow'
+import { db } from '../../data-layer/db'
 import { EmptyState } from '../../design-system/EmptyState'
 import { LoadingSkeleton } from '../../design-system/LoadingSkeleton'
 import { Card } from '../../design-system/Card'
@@ -70,12 +72,36 @@ function ActivityDetailModal({ activity, onClose }: { activity: Activity; onClos
 }
 
 export function LibraryPage() {
-  const { activities, ui } = useStore(s => ({ activities: s.activities, ui: s.ui }))
+  const { activities, ui, wishlistItems, hydrate, addToast } = useStore(
+    useShallow(s => ({
+      activities: s.activities,
+      ui: s.ui,
+      wishlistItems: s.wishlistItems,
+      hydrate: s.hydrate,
+      addToast: s.addToast,
+    }))
+  )
   const [search, setSearch] = useState('')
   const [selectedThemes, setSelectedThemes] = useState<Set<Theme>>(new Set())
   const [selectedDuration, setSelectedDuration] = useState<DurationTier | null>(null)
   const [selectedWeather, setSelectedWeather] = useState<WeatherSuitability | null>(null)
   const [detailActivity, setDetailActivity] = useState<Activity | null>(null)
+  const wishlisted = useMemo(() => new Set(wishlistItems.map(w => w.activityId)), [wishlistItems])
+
+  const addToWishlist = useCallback(
+    async (activityId: string) => {
+      if (wishlisted.has(activityId)) return
+      await db.wishlistItems.add({
+        id: `wl-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        activityId,
+        addedAt: Date.now(),
+        status: 'pending',
+      })
+      await hydrate()
+      addToast('Added to wishlist! ⭐', 'success')
+    },
+    [wishlisted, hydrate, addToast]
+  )
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase()
@@ -200,6 +226,16 @@ export function LibraryPage() {
                   {a.durationTier} · {a.weatherSuitability}
                 </div>
               </div>
+              <button
+                className={styles.wishBtn}
+                aria-label={wishlisted.has(a.id) ? 'On wishlist' : 'Add to wishlist'}
+                onClick={e => {
+                  e.stopPropagation()
+                  void addToWishlist(a.id)
+                }}
+              >
+                {wishlisted.has(a.id) ? '⭐' : '☆'}
+              </button>
             </Card>
           ))}
         </div>

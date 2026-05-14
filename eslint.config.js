@@ -8,7 +8,7 @@ import prettier from 'eslint-config-prettier'
 import prettierPlugin from 'eslint-plugin-prettier'
 
 export default defineConfig([
-  globalIgnores(['dist', 'node_modules']),
+  globalIgnores(['dist', 'dev-dist', 'node_modules', 'e2e', 'playwright-report', 'scripts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
