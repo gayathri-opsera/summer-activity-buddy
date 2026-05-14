@@ -1,0 +1,5 @@
+# Default owners for all files
+* @summer-activity-buddy/maintainers
+
+# Workflow changes require senior review
+.github/workflows/ @summer-activity-buddy/maintainers
