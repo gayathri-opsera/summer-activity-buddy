@@ -1,0 +1,68 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.heroEmoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.heroTitle {
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #1c1917;
+}
+
+.heroSubtitle {
+  color: #78716c;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--card-color) 12%, white);
+  border: 2px solid color-mix(in srgb, var(--card-color) 30%, white);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  color: color-mix(in srgb, var(--card-color) 80%, black);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--card-color) 30%, transparent);
+  outline: 3px solid var(--card-color);
+  outline-offset: 2px;
+}
+
+.cardEmoji {
+  font-size: 2.5rem;
+}
+
+.cardLabel {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
