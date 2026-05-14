@@ -3,8 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>temp-vite</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f59e0b" />
+    <meta name="description" content="A fun, offline-first summer activity app for kids" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ActivityBuddy" />
+    <!-- iOS install instructions helper -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Content Security Policy -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'"
+    />
+    <!-- SPA redirect from 404.html -->
+    <script>
+      ;(function () {
+        var redirect = sessionStorage.getItem('spa_redirect')
+        if (redirect) {
+          sessionStorage.removeItem('spa_redirect')
+          window.history.replaceState(null, '', redirect)
+        }
+      })()
+    </script>
+    <title>Summer Activity Buddy</title>
   </head>
   <body>
     <div id="root"></div>
