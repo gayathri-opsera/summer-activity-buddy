@@ -44,7 +44,7 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd6d3de0e5cdcd09d68 # v4.4.3
+        uses: actions/upload-artifact@v4
         with:
           name: test-results-${{ github.run_id }}
           path: |
